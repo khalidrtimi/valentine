@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nassima, Will You Be My Valentine? 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            transition: background 1s ease;
+        }
+
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 4s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(135deg, #8B0000 0%, #4A0015 100%);
+        }
+
+        .question-screen {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            font-size: 2.8em;
+            color: #8B0000;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .name {
+            color: #5C0019;
+            font-weight: bold;
+        }
+
+        .emoji {
+            font-size: 5em;
+            margin: 20px 0;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #C04040 0%, #8B0000 100%);
+            color: white;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .no-btn {
+            background: #6c757d;
+            color: white;
+            position: relative;
+        }
+
+        .no-btn:hover {
+            background: #5a6268;
+        }
+
+        .message {
+            font-size: 1.5em;
+            color: #495057;
+            margin: 20px 0;
+            font-style: italic;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: gold;
+            border-radius: 50%;
+            animation: sparkle 1s ease-out forwards;
+        }
+
+        @keyframes sparkle {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(3) rotate(180deg);
+                opacity: 0;
+            }
+        }
+
+        /* Story Styles */
+        .story-screen {
+            display: none;
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1s ease;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .story-screen.active {
+            display: block;
+        }
+
+        .story-title {
+            font-size: 2.5em;
+            color: #8B0000;
+            text-align: center;
+            margin-bottom: 30px;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .chapter-title {
+            font-size: 1.8em;
+            color: #5C0019;
+            margin: 30px 0 20px 0;
+            text-align: center;
+            font-weight: bold;
+            border-bottom: 3px solid #C04040;
+            padding-bottom: 10px;
+        }
+
+        .story-content {
+            font-size: 1.2em;
+            line-height: 2;
+            color: #333;
+            text-align: justify;
+            margin-bottom: 30px;
+        }
+
+        .story-content p {
+            margin-bottom: 25px;
+        }
+
+        .story-image {
+            font-size: 4em;
+            text-align: center;
+            margin: 30px 0;
+            animation: float-gentle 3s ease-in-out infinite;
+        }
+
+        @keyframes float-gentle {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .choice-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .choice-btn {
+            padding: 15px 35px;
+            font-size: 1.2em;
+            background: linear-gradient(135deg, #8B0000 0%, #5C0019 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .choice-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(139, 0, 0, 0.4);
+        }
+
+        .personality-box {
+            background: linear-gradient(135deg, #F5E6D3 0%, #E8D4C0 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 3px solid #8B0000;
+            text-align: center;
+        }
+
+        .personality-box h3 {
+            color: #8B0000;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .adventure-box {
+            background: linear-gradient(135deg, #F5D5D5 0%, #E8B5B5 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            border-left: 5px solid #8B0000;
+        }
+
+        .adventure-box h4 {
+            color: #5C0019;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .nickname {
+            color: #8B0000;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        .final-question {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #C04040 0%, #8B0000 100%);
+            border-radius: 20px;
+            margin-top: 30px;
+        }
+
+        .final-question h2 {
+            color: white;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .celebration {
+            text-align: center;
+            padding: 60px;
+        }
+
+        .celebration h1 {
+            font-size: 3.5em;
+            color: #8B0000;
+            margin-bottom: 20px;
+            animation: celebrate 1s ease-in-out infinite;
+        }
+
+        @keyframes celebrate {
+            0%, 100% {
+                transform: scale(1) rotate(-5deg);
+            }
+            50% {
+                transform: scale(1.1) rotate(5deg);
+            }
+        }
+
+        .gift-hint {
+            background: linear-gradient(135deg, #F5E6D3 0%, #D4AF37 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 3px dashed #8B0000;
+        }
+
+        .gift-hint p {
+            color: #2d3436;
+            font-size: 1.2em;
+            margin: 0;
+        }
+
+        .quote-box {
+            font-style: italic;
+            font-size: 1.3em;
+            color: #5C0019;
+            text-align: center;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #8B0000;
+            background: rgba(139, 0, 0, 0.1);
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+            .emoji {
+                font-size: 3em;
+            }
+            button {
+                padding: 12px 30px;
+                font-size: 1.1em;
+            }
+            .story-screen {
+                padding: 30px 20px;
+            }
+            .story-content {
+                font-size: 1.1em;
+            }
+        }
+
+        /* Scrollbar styling */
+        .story-screen::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .story-screen::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .story-screen::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #8B0000 0%, #5C0019 100%);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="container">
+        <!-- Question Screen -->
+        <div class="question-screen" id="questionScreen">
+            <h1><span class="name">Nassima</span>,<br>Would You Be My Valentine? 💕</h1>
+            <div class="emoji">🌹</div>
+            <div class="message" id="message"></div>
+            <div class="buttons">
+                <button class="yes-btn" onclick="sayYes()">Yes! 💖</button>
+                <button class="no-btn" id="noBtn" onclick="sayNo()">No</button>
+            </div>
+        </div>
+
+        <!-- Story Screen -->
+        <div class="story-screen" id="storyScreen">
+            <h2 class="story-title">✨ The Enchanted Tale of the Gem and Her Guardian ✨</h2>
+            <div class="story-content" id="storyContent"></div>
+            <div class="choice-buttons" id="choiceButtons"></div>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const messages = [
+            "Nassima, my Gem, are you sure? Think about all our magical adventures... ✨",
+            "Even the Turkish skies remember us flying together! One more chance? 🪂",
+            "My little Spark, the mountains are calling us! Don't make them sad! 🏔️",
+            "Habibti, my heart is doing backflips like we did on those horses! 💫",
+            "Ibnati, wait! Let me tell you our magical story... A fairytale about us! 📖"
+        ];
+
+        const noButton = document.getElementById('noBtn');
+        let buttonPositions = [
+            { x: 0, y: 0 },
+            { x: 100, y: -50 },
+            { x: -100, y: 50 },
+            { x: 150, y: 100 },
+            { x: -150, y: -100 }
+        ];
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.getElementById('heartsBg').appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        setInterval(createHeart, 300);
+
+        function createSparkles(x, y) {
+            for (let i = 0; i < 10; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = x + 'px';
+                sparkle.style.top = y + 'px';
+                sparkle.style.background = ['gold', '#C04040', '#8B0000', '#D4AF37'][Math.floor(Math.random() * 4)];
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        }
+
+        function sayNo() {
+            if (noCount < 5) {
+                document.getElementById('message').textContent = messages[noCount];
+                
+                const rect = noButton.getBoundingClientRect();
+                createSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                
+                if (noCount < buttonPositions.length) {
+                    noButton.style.transform = `translate(${buttonPositions[noCount].x}px, ${buttonPositions[noCount].y}px)`;
+                }
+                
+                const yesBtn = document.querySelector('.yes-btn');
+                const newSize = 1 + (noCount * 0.2);
+                yesBtn.style.transform = `scale(${newSize})`;
+                
+                noCount++;
+                
+                if (noCount === 5) {
+                    // Hide the No button after 5th click
+                    noButton.style.display = 'none';
+                    
+                    // Create "Let's go" button
+                    const buttonsDiv = document.querySelector('.buttons');
+                    const letsGoBtn = document.createElement('button');
+                    letsGoBtn.className = 'choice-btn';
+                    letsGoBtn.textContent = "Let's Go! 📖✨";
+                    letsGoBtn.style.fontSize = '1.3em';
+                    letsGoBtn.style.padding = '15px 40px';
+                    letsGoBtn.style.animation = 'pulse 1.5s ease-in-out infinite';
+                    letsGoBtn.onclick = startStory;
+                    buttonsDiv.appendChild(letsGoBtn);
+                }
+            }
+        }
+
+        function sayYes() {
+            showCelebration();
+        }
+
+        // Story System
+        let storyPart = 0;
+        const story = [
+            {
+                text: `
+                    <div class="chapter-title">📖 Chapter One: Once Upon a Dream 📖</div>
+                    
+                    <div class="story-image">🏰✨🌙</div>
+                    
+                    <p>In a faraway kingdom where the stars write stories in the night sky, there lived a magnificent soul unlike any other. The kingdom knew her as <span class="nickname">Nassima</span>, but to those who truly saw her magic, she was known by many names...</p>
+                    
+                    <div class="personality-box">
+                        <h3>The Many Faces of Our Princess 👑</h3>
+                        <p>💎 <span class="nickname">The GEM</span> - She sparkled with a brilliance that lit up the darkest nights</p>
+                        <p>⚡ <span class="nickname">The SPARK</span> - Her energy could ignite joy in every heart she touched</p>
+                        <p>🌟 <span class="nickname">Habibti</span> - The beloved one, cherished beyond words</p>
+                        <p>💝 <span class="nickname">Ibnati</span> - Like a precious daughter, protected and adored</p>
+                    </div>
+                    
+                    <p>Three years ago, when the moon was young and full of promises, a young guardian met this extraordinary princess. He didn't know then that she would become his whole world - his gem to cherish, his spark to keep alive, his habibti to love, his ibnati to protect. 🌟</p>
+                    
+                    <p>She had a spirit that danced between personalities like a butterfly between flowers. Sometimes bold and fearless, ready to conquer mountains. Sometimes gentle and soft, like morning dew on rose petals. Sometimes fierce like a lioness, sometimes sweet like honey. Each side of her was a different kind of magic, and he loved them all! 🦋✨</p>
+                `,
+                choices: ["Continue our tale... 📖"]
+            },
+            {
+                text: `
+                    <div class="chapter-title">🌊 Chapter Two: The Great Separation 🌊</div>
+                    
+                    <div class="story-image">💔🍂🌧️</div>
+                    
+                    <p>But as all great fairytales teach us, true love must face trials. Like Beauty and the Beast had their curse, like Cinderella had midnight, our heroes had their own test...</p>
+                    
+                    <div class="quote-box">
+                        "Sometimes love means letting go, only to find out you were meant to hold on forever." 💫
+                    </div>
+                    
+                    <p>The winds of fate pulled them apart. Not once, not twice, but several times they said goodbye. Each separation felt like a chapter ending, like a book being closed. The guardian's heart broke into a thousand pieces, scattered like autumn leaves in the wind. 🍂</p>
+                    
+                    <p>During these dark times, he would think of her different faces: Her brave smile (his Spark ⚡), her gentle wisdom (his Gem 💎), her warmth (his Habibti 🌟), her innocence that he wanted to protect (his Ibnati 💝). All the sides of her that made his world complete.</p>
+                    
+                    <p>But here's the magic of true fairytales - sometimes the story isn't over when you think it is. Sometimes the best chapters are still waiting to be written! 📚✨</p>
+                `,
+                choices: ["What happened next? 🌟"]
+            },
+            {
+                text: `
+                    <div class="chapter-title">🇹🇷 Chapter Three: The Turkish Dream 🇹🇷</div>
+                    
+                    <div class="story-image">🇹🇷✈️🌍</div>
+                    
+                    <p>After the storms came sunshine! Like Rapunzel finally leaving her tower, like Moana sailing beyond the reef, our princess and her guardian decided to chase a dream together - a magical journey to the mystical lands of Turkey! 🧳✨</p>
+                    
+                    <div class="adventure-box">
+                        <h4>🌙 The Turkish Voyage - A Journey of Wonder 🌙</h4>
+                        <p>They walked through ancient streets where every stone whispered stories of love. They tasted foods that danced on their tongues like magic spells. They watched sunsets paint the sky in colors that don't have names. Together, they discovered markets filled with treasures, mosques that touched the clouds, and shores where two continents met - just like their two hearts meeting! 🕌✨</p>
+                        <p>The Gem sparkled against Turkish sunsets. The Spark's energy lit up every bazaar they explored. His Habibti smiled at every wonder, and his Ibnati marveled at the beauty like a child seeing magic for the first time. Turkey wasn't just a destination - it was a chapter where their souls learned to dance together! 💫🌹</p>
+                    </div>
+                    
+                    <div class="story-image">🕌🌅🎆</div>
+                `,
+                choices: ["More magical moments! 🌟"]
+            },
+            {
+                text: `
+                    <div class="chapter-title">🪂 Chapter Four: Flying Among the Clouds 🪂</div>
+                    
+                    <div class="story-image">🪂☁️🦅</div>
+                    
+                    <div class="adventure-box">
+                        <h4>🪂 The Paragliding Adventure - Where She Touched The Sky 🪂</h4>
+                        <p>High above the earth, Nassima spread her wings like an eagle! This wasn't just any adventure - this was HER moment of pure freedom! The Gem shone brighter than ever against the endless blue sky. The Spark's laughter echoed through the clouds, carried by the wind to the heavens above! 🦅💨</p>
+                        <p>The guardian watched his Habibti soaring fearlessly, and his heart swelled with pride and love. His Ibnati, whom he wanted to protect, didn't need protection up there - she was flying on her own wings, conquering her fears, dancing with the wind! It was like Aladdin and Jasmine on their magic carpet, but this was REAL! She was a warrior princess, brave and free! ☁️✨</p>
+                        <p>In that moment, suspended between heaven and earth, he thought: "This is who she is - limitless, fearless, magical. And I want to spend forever watching her fly!" 🌟</p>
+                    </div>
+                    
+                    <div class="story-image">🦅💫⛅</div>
+                `,
+                choices: ["More adventures await! 🌟"]
+            },
+            {
+                text: `
+                    <div class="chapter-title">🐴 Chapter Five: Riding Through Dreams 🐴</div>
+                    
+                    <div class="story-image">🐴🌄🏇</div>
+                    
+                    <div class="adventure-box">
+                        <h4>🐴 The Horse Riding Quest 🐴</h4>
+                        <p>Through valleys and hills, they rode like princes and princesses from ancient tales. His Ibnati, who he swore to protect, was fearless on her noble steed! She had the courage of Merida, the grace of Belle, the determination of Mulan! Every gallop brought them closer, every trail revealed more magic. The horses knew - these two souls were meant to ride through life together! 🏇✨</p>
+                        <p>Side by side they rode, her Spark igniting the path ahead, his steady presence keeping pace beside her. Through forests and meadows, over streams and under skies painted with dreams - each hoofbeat was a heartbeat, each moment a memory being carved into eternity! 🌳💚</p>
+                    </div>
+                `,
+                choices: ["The adventure continues! 💕"]
+            },
+            {
+                text: `
+                    <div class="chapter-title">⛰️ Chapter Six: Conquering Peaks Together ⛰️</div>
+                    
+                    <div class="story-image">🏔️🥾🌲</div>
+                    
+                    <div class="adventure-box">
+                        <h4>🥾 The Hiking Expedition 🥾</h4>
+                        <p>Step by step, they climbed mountains that touched the sky! When the path was steep, the guardian would look at his Gem and see her determination sparkle. When she was tired, his Ibnati would find strength she didn't know she had. They were like Kristoff and Anna climbing the North Mountain - but their adventure was real, their bond was true! Every peak they conquered together was a promise: "We can overcome anything, as long as we're together!" 🏔️💪</p>
+                    </div>
+                    
+                    <div class="story-image">⛰️🌟🦅</div>
+                    
+                    <div class="adventure-box">
+                        <h4>⛷️ The Skiing Wonder ⛷️</h4>
+                        <p>Like Elsa commanding ice and snow, they danced down snowy slopes! His Spark brought fire to the frozen mountains with her energy and joy. She fell, she laughed, she got up again - her spirit unbreakable! The guardian watched his Habibti embrace every moment with the wonder of a child and the courage of a warrior. In that moment, he realized: she wasn't just one person - she was an entire universe of beautiful souls in one! 🎿❄️⚡</p>
+                    </div>
+                    
+                    <p>Through every adventure - the magical voyage to Turkey, flying fearlessly through the sky, riding horses across dreamlands, climbing mountains, dancing on snow - they discovered something magical: They were better together. Her different personalities complemented his every mood. When she was his fierce Spark, he was her steady ground. When she was his precious Ibnati, he was her protector. When she shined as his Gem, he was the one who helped her sparkle even brighter! 💫</p>
+                `,
+                choices: ["But then...? 💔"]
+            },
+            {
+                text: `
+                    <div class="chapter-title">🌪️ Chapter Five: The Storm Before the Rainbow 🌪️</div>
+                    
+                    <div class="story-image">⛈️💔🌊</div>
+                    
+                    <p>But even after all these magical adventures, the path of true love is never perfectly smooth. Like Simba had to find his way back, like Ariel had to choose her world, our heroes faced their greatest challenge yet...</p>
+                    
+                    <div class="quote-box">
+                        "The course of true love never did run smooth, but it's the rough patches that make the diamonds shine brighter." 💎
+                    </div>
+                    
+                    <p>They broke apart again. And again. Each time felt like the end of the story. The guardian's heart shattered into a million pieces, scattered across Turkey's mountains, left in the clouds where they paraglided, buried in the snow where they skied, lost on the trails where they hiked. 💔</p>
+                    
+                    <p>People asked him, "Why keep trying?" But they didn't understand - when you've found your Gem, your Spark, your Habibti, your Ibnati - when you've found someone who is ALL of these and more - you don't give up. Ever. 🌟</p>
+                    
+                    <p>Like Hercules fighting for Meg, like Beast waiting for Belle, like Prince Naveen believing in Tiana - he knew. Deep in his soul, he KNEW. This wasn't just another love story. This was THE story. Their story. Written in the stars, carved in the mountains they climbed, whispered by the winds that carried them while paragliding. ✨</p>
+                `,
+                choices: ["The magic returns... 🌈"]
+            },
+            {
+                text: `
+                    <div class="chapter-title">✨ Chapter Six: Destiny's Plan ✨</div>
+                    
+                    <div class="story-image">🌟💫⭐</div>
+                    
+                    <p>Here's what the guardian learned about his princess: She wasn't complicated - she was COMPLETE. All her different personalities weren't contradictions - they were constellations, different stars making up the same beautiful galaxy! 🌌</p>
+                    
+                    <div class="personality-box">
+                        <h3>Understanding The Magic 🔮</h3>
+                        <p>His <span class="nickname">GEM 💎</span> was precious and rare - to be treasured, not possessed</p>
+                        <p>His <span class="nickname">SPARK ⚡</span> was energy and life - to be celebrated, not dimmed</p>
+                        <p>His <span class="nickname">Habibti 🌟</span> was his beloved - to be loved unconditionally</p>
+                        <p>His <span class="nickname">Ibnati 💝</span> was his to protect - like a father's pure, selfless love</p>
+                        <p><strong>Together, she was his EVERYTHING 🌈</strong></p>
+                    </div>
+                    
+                    <p>Every breakup taught him something new. Every reunion made them stronger. Like a phoenix rising from ashes, like Elsa learning to control her powers, they were becoming the best version of themselves - together. 🔥🦅</p>
+                    
+                    <p>The Turkish adventures weren't just trips - they were lessons. When they flew through the sky, they learned trust. When they rode horses, they learned rhythm. When they climbed mountains, they learned perseverance. When they skied, they learned to embrace the fall and get back up! 🏔️⛷️🪂🐴</p>
+                `,
+                choices: ["The final chapter awaits... 💝"]
+            },
+            {
+                text: `
+                    <div class="chapter-title">💫 Chapter Seven: The Guardian's Promise 💫</div>
+                    
+                    <div class="story-image">👑💍✨</div>
+                    
+                    <p>And so, after all the adventures, all the separations, all the reunions, all the laughter and tears, all the mountains climbed and skies conquered - the guardian stands before his princess today with a heart full of certainty. 💗</p>
+                    
+                    <div class="quote-box">
+                        "I don't want to find someone else. I want to find my way back to you, again and again, for all our lifetimes." 🌟
+                    </div>
+                    
+                    <p>He wants to tell her:</p>
+                    
+                    <p><em>"Nassima, my precious Gem 💎, you sparkle brighter than any treasure in any kingdom...</em></p>
+                    
+                    <p><em>My beautiful Spark ⚡, your energy lights up my darkest days...</em></p>
+                    
+                    <p><em>My beloved Habibti 🌟, you are loved beyond measure, beyond words, beyond time...</em></p>
+                    
+                    <p><em>My cherished Ibnati 💝, I promise to protect your heart, your dreams, your spirit, always...</em></p>
+                    
+                    <p><em>Let's write more chapters together - in Turkey and beyond! More mountains to climb 🏔️, more skies to fly through 🪂, more horses to ride 🐴, more slopes to ski ⛷️, and infinite moments to cherish!</em></p>
+                    
+                    <p><em>Every breakup brought us back stronger. Maybe that's the magic - true love always finds its way home."</em> 🏠✨</p>
+                    
+                    <div class="gift-hint">
+                        <p>💎 And for my Gem, I have something special waiting - something that sparkles like your spirit, something precious like you are to me, something that will remind you every day that you are treasured beyond measure... 💍✨</p>
+                    </div>
+                `,
+                choices: ["The question of all questions... 💕"]
+            }
+        ];
+
+        function startStory() {
+            document.getElementById('questionScreen').style.display = 'none';
+            document.getElementById('storyScreen').classList.add('active');
+            showStoryPart();
+        }
+
+        function showStoryPart() {
+            const content = document.getElementById('storyContent');
+            const buttons = document.getElementById('choiceButtons');
+            
+            if (storyPart < story.length) {
+                content.innerHTML = story[storyPart].text;
+                buttons.innerHTML = '';
+                
+                // Scroll to top of story screen
+                document.getElementById('storyScreen').scrollTop = 0;
+                
+                story[storyPart].choices.forEach((choice) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'choice-btn';
+                    btn.textContent = choice;
+                    btn.onclick = () => {
+                        storyPart++;
+                        if (storyPart < story.length) {
+                            showStoryPart();
+                        } else {
+                            showFinalQuestion();
+                        }
+                    };
+                    buttons.appendChild(btn);
+                });
+            }
+        }
+
+        function showFinalQuestion() {
+            const content = document.getElementById('storyContent');
+            const buttons = document.getElementById('choiceButtons');
+            
+            document.getElementById('storyScreen').scrollTop = 0;
+            
+            // First show a transition screen
+            content.innerHTML = `
+                <div class="story-image">✨💫🌟</div>
+                
+                <div class="quote-box">
+                    "Every great love story leads to one perfect moment... 
+                    <br>One question that changes everything..."
+                </div>
+                
+                <p style="text-align: center; font-size: 1.4em; color: #333; margin: 30px 0; line-height: 2;">
+                    Our guardian has traveled through memories,<br>
+                    climbed emotional mountains,<br>
+                    and his heart is ready to ask the most important question of his life...<br>
+                    <br>
+                    <strong style="color: #8B0000;">Are you ready to hear it, Nassima?</strong> 💝
+                </p>
+                
+                <div class="story-image">💍👑💖</div>
+            `;
+            
+            buttons.innerHTML = '';
+            const readyBtn = document.createElement('button');
+            readyBtn.className = 'choice-btn';
+            readyBtn.textContent = 'Yes, I want to hear the question... 💕';
+            readyBtn.style.background = 'linear-gradient(135deg, #C04040 0%, #8B0000 100%)';
+            readyBtn.style.fontSize = '1.3em';
+            readyBtn.style.padding = '18px 45px';
+            readyBtn.style.animation = 'pulse 2s ease-in-out infinite';
+            readyBtn.onclick = showActualFinalQuestion;
+            buttons.appendChild(readyBtn);
+        }
+
+        function showActualFinalQuestion() {
+            const content = document.getElementById('storyContent');
+            const buttons = document.getElementById('choiceButtons');
+            
+            document.getElementById('storyScreen').scrollTop = 0;
+            
+            content.innerHTML = `
+                <div class="story-image">👑💖✨</div>
+                
+                <div class="final-question">
+                    <h2>So my precious Nassima...</h2>
+                    <h2>My Gem 💎, My Spark ⚡</h2>
+                    <h2>My Habibti 🌟, My Ibnati 💝</h2>
+                    <br>
+                    <p style="color: white; font-size: 1.3em; margin: 20px 0; line-height: 1.8;">
+                        After flying through Turkish skies together 🪂<br>
+                        After riding through valleys side by side 🐴<br>
+                        After conquering mountains hand in hand 🏔️<br>
+                        After dancing on snowy slopes ⛷️<br>
+                        After every goodbye that led to a better hello...<br>
+                        After discovering that we're stronger together than apart...
+                    </p>
+                    <br>
+                    <h2 style="font-size: 2.5em; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                        Will You Be My Valentine? 💕
+                    </h2>
+                    <p style="color: white; font-size: 1.1em; margin-top: 15px; font-style: italic;">
+                        And let's write our happily ever after... together? 📖✨
+                    </p>
+                </div>
+            `;
+            
+            buttons.innerHTML = '';
+            const yesBtn = document.createElement('button');
+            yesBtn.className = 'choice-btn';
+            yesBtn.textContent = 'YES! A Million Times YES! 💖✨🌟';
+            yesBtn.style.background = 'linear-gradient(135deg, #C04040 0%, #8B0000 100%)';
+            yesBtn.style.fontSize = '1.4em';
+            yesBtn.style.padding = '20px 50px';
+            yesBtn.style.animation = 'pulse 1.5s ease-in-out infinite';
+            yesBtn.onclick = showCelebration;
+            buttons.appendChild(yesBtn);
+        }
+
+        function showCelebration() {
+            createFireworks();
+            
+            const container = document.querySelector('.container');
+            container.innerHTML = `
+                <div class="question-screen celebration">
+                    <h1>🎉 YES! 🎉</h1>
+                    <div class="emoji">💖💎⚡🌟💝</div>
+                    <h2 style="color: #8B0000; font-size: 2.2em; margin: 20px 0;">
+                        Nassima Said YES!
+                    </h2>
+                    <p style="font-size: 1.5em; color: #495057; margin: 20px 0;">
+                        My Gem, My Spark, My Habibti, My Ibnati... 
+                    </p>
+                    <p style="font-size: 1.6em; color: #8B0000; margin: 20px 0; font-weight: bold;">
+                        You've Made Me The Happiest Guardian in All The Kingdoms! 👑
+                    </p>
+                    <div class="story-image">🏰💫🦅</div>
+                    <p style="font-size: 1.3em; color: #6c757d; font-style: italic; margin: 20px 0;">
+                        Our fairytale continues...<br>
+                        More adventures await us! 🪂🐴🏔️⛷️
+                    </p>
+                    <div class="gift-hint" style="margin: 30px auto; max-width: 500px;">
+                        <p style="font-size: 1.3em;">
+                            💎 Now get ready for your special surprise...<br>
+                            Something precious for my precious Gem! 💍✨
+                        </p>
+                    </div>
+                    <div style="margin-top: 30px; font-size: 4em;">
+                        💑🌈✨
+                    </div>
+                    <p style="font-size: 1.2em; color: #5C0019; margin-top: 20px; font-style: italic;">
+                        And they lived happily ever after... 📖💕
+                    </p>
+                </div>
+            `;
+        }
+
+        function createFireworks() {
+            const fireworks = document.createElement('div');
+            fireworks.className = 'fireworks';
+            document.body.appendChild(fireworks);
+            
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    createSparkles(x, y);
+                }, i * 80);
+            }
+        }
+    </script>
+</body>
+</html>
